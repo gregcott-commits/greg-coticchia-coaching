@@ -266,6 +266,7 @@ body:has(.site-nav[data-open="true"]) { overflow: hidden; }
 .affiliation-kicker { font-size: var(--text-eyebrow); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-accent-text); }
 .affiliation-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1.1; color: var(--color-text-primary); }
 .affiliation-badge:hover .affiliation-name { color: var(--color-accent-text); }
+.affiliation-logo { display: block; width: 44px; height: 44px; margin-top: 10px; border-radius: 9px; }
 .credentials p a { color: inherit; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
 
 [data-hero-item] { animation: fade-up 900ms var(--ease-out) both; animation-delay: calc(400ms + var(--i, 0) * 120ms); }
