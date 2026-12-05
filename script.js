@@ -111,7 +111,7 @@ const checklistForm = document.querySelector("[data-checklist-form]");
 if (checklistForm) {
   const status = checklistForm.querySelector(".checklist-status");
   const submit = checklistForm.querySelector("button[type=submit]");
-  const pdf = "assets/ceo-scaling-checklist.pdf";
+  const pdf = "assets/steel-cycle-scorecard.pdf";
   checklistForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     let firstInvalid = null;
@@ -133,11 +133,11 @@ if (checklistForm) {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "Request failed");
       const first = checklistForm.elements.namedItem("name").value.split(" ")[0];
-      status.innerHTML = `Thanks, ${first.replace(/[<>&"]/g, "")}. Your checklist is ready: <a class="checklist-download" href="${pdf}" target="_blank" rel="noopener" download>Download the CEO Scaling Checklist (PDF)</a>`;
+      status.innerHTML = `Thanks, ${first.replace(/[<>&"]/g, "")}. Your scorecard is ready: <a class="checklist-download" href="${pdf}" target="_blank" rel="noopener" download>Download the Steel Cycle Scorecard (PDF)</a>`;
       checklistForm.reset();
       window.open(pdf, "_blank", "noopener");
     } catch (error) {
-      status.innerHTML = `Something went wrong sending your details, but you can still <a href="${pdf}" target="_blank" rel="noopener" download>download the checklist here</a>.`;
+      status.innerHTML = `Something went wrong sending your details, but you can still <a href="${pdf}" target="_blank" rel="noopener" download>download the scorecard here</a>.`;
     } finally {
       submit.disabled = false;
     }
