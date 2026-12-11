@@ -107,33 +107,110 @@ if (speakingForm) {
   });
 }
 
+const scorecard = document.querySelector("[data-scorecard]");
+const scResults = document.querySelector("[data-sc-results]");
+let scTaken = false;
+const scState = () => {
+  if (!scorecard) return null;
+  const steps = [...scorecard.querySelectorAll("[data-sc-step]")].map((step, i) => {
+    const items = [...step.querySelectorAll("[data-sc-item]")];
+    return {
+      key: step.dataset.scStep,
+      name: step.dataset.scName,
+      num: i + 1,
+      count: items.filter((box) => box.checked).length,
+      gaps: items.filter((box) => !box.checked).map((box) => box.parentElement.textContent.trim()),
+    };
+  });
+  const total = steps.reduce((sum, step) => sum + step.count, 0);
+  const min = Math.min(...steps.map((step) => step.count));
+  const lowest = steps.filter((step) => step.count === min);
+  const lowestNames = lowest.map((step) => step.name);
+  const lowestText = lowestNames.length > 1 ? `${lowestNames.slice(0, -1).join(", ")} and ${lowestNames.at(-1)}` : lowestNames[0];
+  let meaning;
+  if (total <= 12 || min <= 1) meaning = "12 or below, or a step at 0 or 1: that step is likely capping your growth right now. Fix it before you push for more.";
+  else if (total >= 20) meaning = "20 to 24: a strong base. Run the cycle every 90 days to stay there.";
+  else meaning = "13 to 19: typical for a growing company. Work on your lowest step this quarter.";
+  return { steps, total, min, lowest, lowestText, meaning };
+};
+
+const scUpdate = () => {
+  const state = scState();
+  if (!state || !scResults) return;
+  state.steps.forEach((step) => {
+    const block = scorecard.querySelector(`[data-sc-step="${step.key}"]`);
+    block.querySelector("[data-sc-count]").textContent = step.count;
+    const row = scResults.querySelector(`[data-sc-row="${step.key}"]`);
+    row.querySelector("[data-sc-row-count]").textContent = step.count;
+    row.style.setProperty("--sc-fill", `${(step.count / 4) * 100}%`);
+    row.toggleAttribute("data-lowest", scTaken && step.count === state.min);
+  });
+  scResults.querySelector("[data-sc-total]").textContent = state.total;
+  const lowestEl = scResults.querySelector("[data-sc-lowest]");
+  if (scTaken) {
+    scResults.querySelector("[data-sc-meaning]").textContent = state.meaning;
+    lowestEl.hidden = false;
+    lowestEl.textContent = `Start here: ${state.lowestText} (${state.min} of 4). You don't need to fix all six steps. Pick one move for this quarter.`;
+  }
+};
+
+if (scorecard) {
+  scorecard.addEventListener("change", () => { scTaken = true; scUpdate(); });
+  scUpdate();
+}
+
 const checklistForm = document.querySelector("[data-checklist-form]");
 if (checklistForm) {
   const status = checklistForm.querySelector(".checklist-status");
   const submit = checklistForm.querySelector("button[type=submit]");
   const pdf = "assets/steel-cycle-scorecard.pdf";
+  const field = (key) => checklistForm.querySelector(`[data-sc-field="${key}"]`);
+  const subject = checklistForm.querySelector("[data-sc-subject]");
+  const fillScores = () => {
+    const state = scState();
+    const taken = Boolean(state && scTaken);
+    checklistForm.querySelectorAll("[data-sc-field]").forEach((input) => { if (input.dataset.scField !== "taken") input.disabled = !taken; });
+    if (!taken) {
+      field("taken").value = "Not taken online";
+      subject.value = "New Steel Cycle Scorecard signup";
+      return null;
+    }
+    field("taken").value = "Yes";
+    field("total").value = `${state.total} / 24`;
+    field("lowest").value = `${state.lowestText} (${state.min} / 4)`;
+    field("meaning").value = state.meaning;
+    state.steps.forEach((step) => { field(step.key).value = `${step.count} / 4`; });
+    field("gaps").value = state.steps
+      .filter((step) => step.gaps.length)
+      .map((step) => `${step.name}: ${step.gaps.join(" | ")}`)
+      .join("\n") || "None. Every statement checked.";
+    subject.value = `New Steel Cycle Scorecard signup: ${state.total}/24, lowest step ${state.lowestText}`;
+    return state;
+  };
   checklistForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     let firstInvalid = null;
-    checklistForm.querySelectorAll("input[required]").forEach((field) => {
-      field.value = field.value.trim();
-      const valid = field.checkValidity();
-      field.setAttribute("aria-invalid", String(!valid));
-      if (!valid && !firstInvalid) firstInvalid = field;
+    checklistForm.querySelectorAll("input[required]").forEach((input) => {
+      input.value = input.value.trim();
+      const valid = input.checkValidity();
+      input.setAttribute("aria-invalid", String(!valid));
+      if (!valid && !firstInvalid) firstInvalid = input;
     });
     if (firstInvalid) {
       status.textContent = firstInvalid.type === "email" ? "Please enter a valid email address." : "Please enter your first name and email.";
       firstInvalid.focus();
       return;
     }
+    const state = fillScores();
     submit.disabled = true;
     status.textContent = "Sending...";
     try {
       const response = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: new FormData(checklistForm) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || String(result.success) !== "true") throw new Error(result.message || "Request failed");
-      const first = checklistForm.elements.namedItem("name").value.split(" ")[0];
-      status.innerHTML = `Thanks, ${first.replace(/[<>&"]/g, "")}. Your scorecard is ready: <a class="checklist-download" href="${pdf}" target="_blank" rel="noopener" download>Download the Steel Cycle Scorecard (PDF)</a>`;
+      const first = checklistForm.elements.namedItem("name").value.split(" ")[0].replace(/[<>&"]/g, "");
+      const scoreLine = state ? ` You scored ${state.total} of 24, and your lowest step is ${state.lowestText}.` : "";
+      status.innerHTML = `Thanks, ${first}.${scoreLine} Your printable scorecard is ready: <a class="checklist-download" href="${pdf}" target="_blank" rel="noopener" download>Download the Steel Cycle Scorecard (PDF)</a>`;
       checklistForm.reset();
       window.open(pdf, "_blank", "noopener");
     } catch (error) {

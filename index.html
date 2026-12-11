@@ -577,33 +577,142 @@
     </section>
 
     <section class="section section-tint" id="checklist" aria-labelledby="checklist-title">
-      <div class="container split">
-        <div>
-          <p class="eyebrow" data-reveal>Free download</p>
-          <h2 class="section-title" id="checklist-title" data-reveal>The Steel Cycle Scorecard.</h2>
-          <p class="contact-note" data-reveal>Find the one step that is holding back your company's growth. Twenty-four statements, four for each step of the Steel Cycle: Aim, Focus, See, Build, Strengthen and Value. It takes ten minutes, and your lowest step is where to start this quarter.</p>
-          <ul class="checklist-points" role="list" data-reveal>
-            <li>Built on the six steps Greg uses with every CEO he coaches</li>
-            <li>A score for each step that shows you what to fix first</li>
-            <li>Two pages you can print and bring to your next leadership meeting, or to a free clarity call</li>
-          </ul>
-        </div>
-        <form class="speaking-form checklist-form" data-checklist-form action="https://api.web3forms.com/submit" method="POST" novalidate data-reveal>
-          <h3>Get the scorecard</h3>
-          <input type="hidden" name="access_key" value="dee89f31-8c07-4a66-bd10-9ae9fd191946">
-          <input type="hidden" name="subject" value="New Steel Cycle Scorecard signup">
-          <input type="hidden" name="from_name" value="Greg Coticchia website">
-          <input type="hidden" name="signup_type" value="Steel Cycle Scorecard">
-          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="speaking-fields checklist-fields">
-            <div class="speaking-field"><label for="ck-name">First name</label><input id="ck-name" name="name" type="text" autocomplete="given-name" required></div>
-            <div class="speaking-field"><label for="ck-email">Work email</label><input id="ck-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="speaking-field"><label for="ck-company">Company (optional)</label><input id="ck-company" name="company" type="text" autocomplete="organization"></div>
+      <div class="container">
+        <div class="split sc-intro">
+          <div>
+            <p class="eyebrow" data-reveal>Free scorecard</p>
+            <h2 class="section-title" id="checklist-title" data-reveal>The Steel Cycle Scorecard.</h2>
           </div>
-          <button class="button button-primary speaking-submit" type="submit">Send me the scorecard</button>
-          <p class="speaking-status checklist-status" role="status" aria-live="polite"></p>
-          <p class="checklist-privacy">You'll get the download right away. Greg may follow up by email now and then. No spam, and you can ask to be removed any time.</p>
-        </form>
+          <div>
+            <p class="contact-note" data-reveal>Find the one step that is holding back your company's growth. Twenty-four statements, four for each step of the Steel Cycle: Aim, Focus, See, Build, Strengthen and Value. It takes ten minutes, and your lowest step is where to start this quarter.</p>
+            <ul class="checklist-points" role="list" data-reveal>
+              <li>Built on the six steps Greg uses with every CEO he coaches</li>
+              <li>A score for each step that shows you what to fix first</li>
+              <li>Score it right here, or print the two-page PDF and bring it to your next leadership meeting, or to a free clarity call</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="sc-instructions" data-reveal>Check every statement that is true today, not what you plan to do. Your score updates as you go.</p>
+        <div class="sc-grid" data-scorecard>
+          <fieldset class="sc-step" data-sc-step="aim" data-sc-name="Aim" data-reveal style="--i:0">
+            <legend><span class="sc-num">Step 1</span><span class="sc-name">Aim</span></legend>
+            <p class="sc-question">Do you know where you're going and why?</p>
+            <ul class="sc-items" role="list">
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I can state where the company is headed in one sentence, and my leadership team would say the same sentence.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I know whether we are building a lifestyle, growth or scaling business, and I chose it on purpose.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>Our annual plan has no more than three to five priorities, and each one moves that North Star.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>Our values are written down, and we hire, promote and let people go by them.</label></li>
+            </ul>
+            <p class="sc-note">From Carnegie's Gospel of Wealth, 1889: decide what success is for.</p>
+            <p class="sc-count"><span data-sc-count>0</span> / 4</p>
+          </fieldset>
+          <fieldset class="sc-step" data-sc-step="focus" data-sc-name="Focus" data-reveal style="--i:1">
+            <legend><span class="sc-num">Step 2</span><span class="sc-name">Focus</span></legend>
+            <p class="sc-question">Is your energy where it counts?</p>
+            <ul class="sc-items" role="list">
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>This quarter we have no more than two top priorities, each with one owner and a date.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I have a written list of what we will stop doing this year.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>We track one key unit cost every week, right beside revenue.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I know what it costs to win a customer and how long it takes to earn that back.</label></li>
+            </ul>
+            <p class="sc-note">“Put all your eggs in one basket, and then watch that basket.” Carnegie, 1885.</p>
+            <p class="sc-count"><span data-sc-count>0</span> / 4</p>
+          </fieldset>
+          <fieldset class="sc-step" data-sc-step="see" data-sc-name="See" data-reveal style="--i:2">
+            <legend><span class="sc-num">Step 3</span><span class="sc-name">See</span></legend>
+            <p class="sc-question">Do you know what's really happening?</p>
+            <ul class="sc-items" role="list">
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>Bad news reaches me within days, not at the next board meeting.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I see our key numbers, including the leading indicators, on one page every week.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I talk with our best customers, CEO to CEO, at least once a quarter.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>My leadership team meets every week with a set agenda, and decisions are written down with an owner.</label></li>
+            </ul>
+            <p class="sc-note">As a telegraph boy, Carnegie sat where every important message passed.</p>
+            <p class="sc-count"><span data-sc-count>0</span> / 4</p>
+          </fieldset>
+          <fieldset class="sc-step" data-sc-step="build" data-sc-name="Build" data-reveal style="--i:0">
+            <legend><span class="sc-num">Step 4</span><span class="sc-name">Build</span></legend>
+            <p class="sc-question">Have you stopped carrying the company alone?</p>
+            <ul class="sc-items" role="list">
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I spend most of my week on work only the CEO can do.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>The company could run for two weeks without me and nothing important would stall.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>Every leadership seat has one clear owner, and I would rehire each of them today.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I have sponsors, such as a board member, investor or key customer, who would back me through a hard quarter.</label></li>
+            </ul>
+            <p class="sc-note">Carnegie grew through sponsors who backed him early and partners who ran his mills.</p>
+            <p class="sc-count"><span data-sc-count>0</span> / 4</p>
+          </fieldset>
+          <fieldset class="sc-step" data-sc-step="strengthen" data-sc-name="Strengthen" data-reveal style="--i:1">
+            <legend><span class="sc-num">Step 5</span><span class="sc-name">Strengthen</span></legend>
+            <p class="sc-question">Have you removed what could break you?</p>
+            <ul class="sc-items" role="list">
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>We use proven ways to plan, hire and report instead of reinventing them.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>We deal with performance problems within weeks, not quarters.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>No single customer, supplier or person could stop our growth if we lost them.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>We keep a 13-week cash forecast and review it every month.</label></li>
+            </ul>
+            <p class="sc-note">He adopted Bessemer steel instead of inventing his own, and took control of his supplies.</p>
+            <p class="sc-count"><span data-sc-count>0</span> / 4</p>
+          </fieldset>
+          <fieldset class="sc-step" data-sc-step="value" data-sc-name="Value" data-reveal style="--i:2">
+            <legend><span class="sc-num">Step 6</span><span class="sc-name">Value</span></legend>
+            <p class="sc-question">Are you building what a buyer would pay for?</p>
+            <ul class="sc-items" role="list">
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>Recurring or repeatable revenue is a growing share of our total revenue.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>Our financials and contracts would hold up to a buyer's due diligence today.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I know roughly what the company is worth and what would raise that value.</label></li>
+              <li><label class="sc-item"><input type="checkbox" data-sc-item>I know how much cash the next stage of growth will take and where it will come from.</label></li>
+            </ul>
+            <p class="sc-note">Carnegie sold at the top in 1901, on his own terms.</p>
+            <p class="sc-count"><span data-sc-count>0</span> / 4</p>
+          </fieldset>
+        </div>
+
+        <div class="split sc-finish">
+          <div class="sc-results" data-sc-results aria-live="polite" data-reveal>
+            <p class="eyebrow">Your score</p>
+            <p class="sc-total"><span data-sc-total>0</span><span class="sc-total-of">/ 24</span></p>
+            <ul class="sc-rows" role="list">
+              <li data-sc-row="aim"><span class="sc-row-name">1. Aim</span><span class="sc-bar" aria-hidden="true"><span></span></span><span class="sc-row-score"><span data-sc-row-count>0</span>/4</span></li>
+              <li data-sc-row="focus"><span class="sc-row-name">2. Focus</span><span class="sc-bar" aria-hidden="true"><span></span></span><span class="sc-row-score"><span data-sc-row-count>0</span>/4</span></li>
+              <li data-sc-row="see"><span class="sc-row-name">3. See</span><span class="sc-bar" aria-hidden="true"><span></span></span><span class="sc-row-score"><span data-sc-row-count>0</span>/4</span></li>
+              <li data-sc-row="build"><span class="sc-row-name">4. Build</span><span class="sc-bar" aria-hidden="true"><span></span></span><span class="sc-row-score"><span data-sc-row-count>0</span>/4</span></li>
+              <li data-sc-row="strengthen"><span class="sc-row-name">5. Strengthen</span><span class="sc-bar" aria-hidden="true"><span></span></span><span class="sc-row-score"><span data-sc-row-count>0</span>/4</span></li>
+              <li data-sc-row="value"><span class="sc-row-name">6. Value</span><span class="sc-bar" aria-hidden="true"><span></span></span><span class="sc-row-score"><span data-sc-row-count>0</span>/4</span></li>
+            </ul>
+            <p class="sc-meaning" data-sc-meaning>Check the statements above to see your score.</p>
+            <p class="sc-lowest" data-sc-lowest hidden></p>
+          </div>
+          <form class="speaking-form checklist-form" data-checklist-form action="https://api.web3forms.com/submit" method="POST" novalidate data-reveal>
+            <h3>Get your results</h3>
+            <p class="sc-form-note">We'll email Greg your step scores, and you'll get the printable scorecard right away. Bring your scores to a free 30-minute clarity call for a straight read on your lowest step.</p>
+            <input type="hidden" name="access_key" value="dee89f31-8c07-4a66-bd10-9ae9fd191946">
+            <input type="hidden" name="subject" value="New Steel Cycle Scorecard signup" data-sc-subject>
+            <input type="hidden" name="from_name" value="Greg Coticchia website">
+            <input type="hidden" name="signup_type" value="Steel Cycle Scorecard">
+            <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="speaking-fields checklist-fields">
+              <div class="speaking-field"><label for="ck-name">First name</label><input id="ck-name" name="name" type="text" autocomplete="given-name" required></div>
+              <div class="speaking-field"><label for="ck-email">Work email</label><input id="ck-email" name="email" type="email" autocomplete="email" required></div>
+              <div class="speaking-field"><label for="ck-company">Company (optional)</label><input id="ck-company" name="company" type="text" autocomplete="organization"></div>
+            </div>
+            <input type="hidden" name="online_score" value="Not taken online" data-sc-field="taken">
+            <input type="hidden" name="total_score" value="" data-sc-field="total" disabled>
+            <input type="hidden" name="lowest_step" value="" data-sc-field="lowest" disabled>
+            <input type="hidden" name="score_aim" value="" data-sc-field="aim" disabled>
+            <input type="hidden" name="score_focus" value="" data-sc-field="focus" disabled>
+            <input type="hidden" name="score_see" value="" data-sc-field="see" disabled>
+            <input type="hidden" name="score_build" value="" data-sc-field="build" disabled>
+            <input type="hidden" name="score_strengthen" value="" data-sc-field="strengthen" disabled>
+            <input type="hidden" name="score_value" value="" data-sc-field="value" disabled>
+            <input type="hidden" name="what_it_means" value="" data-sc-field="meaning" disabled>
+            <input type="hidden" name="not_true_yet" value="" data-sc-field="gaps" disabled>
+            <button class="button button-primary speaking-submit" type="submit">Send me my results</button>
+            <p class="speaking-status checklist-status" role="status" aria-live="polite"></p>
+            <p class="checklist-privacy">You'll get the download right away. Greg may follow up by email now and then. No spam, and you can ask to be removed any time.</p>
+          </form>
+        </div>
       </div>
     </section>
 
