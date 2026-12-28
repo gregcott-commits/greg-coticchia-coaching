@@ -155,3 +155,31 @@ if (mobileCta) {
   window.addEventListener("scroll", update, { passive: true });
   update();
 }
+
+const calendar = document.querySelector("[data-calendly]");
+if (calendar) {
+  let requested = false;
+  const loadCalendar = () => {
+    if (requested) return;
+    requested = true;
+    const widget = document.createElement("script");
+    widget.src = "https://assets.calendly.com/assets/external/widget.js";
+    widget.async = true;
+    widget.onload = () => window.Calendly?.initInlineWidget({ url: calendar.dataset.url, parentElement: calendar });
+    document.head.append(widget);
+  };
+  if ("IntersectionObserver" in window) {
+    const calendarObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      calendarObserver.disconnect();
+      loadCalendar();
+    }, { rootMargin: "1200px 0px" });
+    calendarObserver.observe(calendar);
+  } else {
+    loadCalendar();
+  }
+  document.addEventListener("click", (event) => {
+    if (event.target.closest('a[href$="#contact"]')) loadCalendar();
+  });
+  if (window.location.hash === "#contact") loadCalendar();
+}
