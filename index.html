@@ -38,8 +38,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261128">
-  <script src="script.js?v=20261126" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261230">
+  <script src="script.js?v=20261230" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,12 +52,12 @@
           <li><a href="#about">About</a></li>
           <li><a href="#coaching">Coaching</a></li>
           <li><a href="#ai">AI</a></li>
-          <li><a href="#speaking">Speaking</a></li>
-          <li><a href="#teaching">Teaching</a></li>
+          <li><a href="/speaking/">Speaking</a></li>
+          <li><a href="/teaching/">Teaching</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <a class="button button-primary header-cta" href="#contact">Book a clarity call</a>
+      <a class="button button-primary header-cta" href="#contact" data-book>Book a clarity call</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
         <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -77,28 +77,29 @@
         </h1>
         <p class="hero-lead" data-hero-item style="--i:2"><strong>Get a six-time CEO in your corner.</strong> Greg has been CEO six times, including of a publicly held company, and founded four companies. He coaches founders and CEOs of growing companies who are carrying too much of the business themselves, and he will give you a straight read on your situation in a free 30-minute clarity call.</p>
         <div class="hero-actions" data-hero-item style="--i:3">
-          <a class="button button-primary" href="#contact">Book your free clarity call</a>
-          <a class="button button-secondary" href="#checklist">Get the free Steel Cycle Scorecard</a>
+          <a class="button button-primary" href="#contact" data-book>Book your free clarity call</a>
+          <a class="hero-textlink" href="#checklist">Or get the free Steel Cycle Scorecard</a>
         </div>
-        <a class="affiliation-badge" href="https://ceocoaching.com" target="_blank" rel="noopener" data-hero-item style="--i:4">
-          <img class="affiliation-logo" src="assets/images/ceoci-logo-mark.svg" alt="CEO Coaching International logo" width="44" height="44" loading="eager" decoding="async">
-        </a>
+        <div class="hero-proof" id="results" data-hero-item style="--i:4">
+          <div class="hero-numbers">
+          <dl class="hero-stats">
+            <div><dt>Combined exit value</dt><dd>$4B+</dd></div>
+            <div><dt>Venture capital raised</dt><dd>$73M+</dd></div>
+            <div><dt>Products and solutions launched</dt><dd>100+</dd></div>
+          </dl>
+            <a class="affiliation-badge" href="https://ceocoaching.com" target="_blank" rel="noopener">
+              <img class="affiliation-logo" src="assets/images/ceoci-logo-mark.svg" alt="CEO Coaching International logo" width="44" height="44" loading="eager" decoding="async">
+            </a>
+          </div>
+            <figure class="hero-quote">
+              <blockquote><p>&ldquo;You&rsquo;re darn good at it and your impact really makes a difference.&rdquo;</p></blockquote>
+              <figcaption>Laura N., CEO and President, construction software company</figcaption>
+            </figure>
+        </div>
       </div>
       <figure class="hero-photo" data-hero-item style="--i:2">
         <img src="assets/images/greg-hero.jpg?v=2" alt="Greg Coticchia, executive coach and six-time CEO" width="779" height="974" fetchpriority="high" decoding="async">
       </figure>
-      </div>
-    </section>
-
-    <section class="section" id="results">
-      <div class="container">
-        <p class="eyebrow" data-reveal>Track record</p>
-        <h2 class="section-title" data-reveal>Track record, in numbers.</h2>
-        <dl class="stats">
-          <div data-reveal style="--i:0"><dt>Combined exit value</dt><dd>$4B+</dd></div>
-          <div data-reveal style="--i:1"><dt>Venture capital raised</dt><dd>$73M+</dd></div>
-          <div data-reveal style="--i:2"><dt>Products and solutions launched</dt><dd>100+</dd></div>
-        </dl>
       </div>
     </section>
 
@@ -123,6 +124,38 @@
             <p>A concrete action you can take this week, whether you work with Greg or not. No pitch, no obligation.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="contact">
+      <div class="container split">
+        <div>
+          <p class="eyebrow" data-reveal>Book your clarity call</p>
+          <h2 class="section-title" data-reveal>What is the decision you are stuck on?</h2>
+          <p class="contact-note" data-reveal>Pick a time that works for you and bring the decision, stall, or team issue you want to talk through. The call is free, 30 minutes, and comes with no pitch. You can also reach Greg directly at <a href="mailto:gregcott@gmail.com">gregcott@gmail.com</a>, or talk to <a href="https://www.delphi.ai/greg-coticchia" target="_blank" rel="noopener">Greg's AI digital twin</a> any time, day or night.</p>
+        </div>
+        <div class="form booking" data-reveal>
+          <div class="booking-embed">
+            <p>Pick a time below. You'll get a confirmation and calendar invite right away.</p>
+            <div class="booking-calendar" data-calendly="https://calendly.com/gregcott/30min?hide_event_type_details=1&amp;hide_gdpr_banner=1&amp;primary_color=b5573a"></div>
+            <p class="calendly-fallback">Calendar not loading? <a href="https://calendly.com/gregcott/30min" target="_blank" rel="noopener" data-calendly-link>Open Greg's calendar in a new tab</a>.</p>
+          </div>
+          <div class="booking-tap">
+            <a class="button button-primary" href="https://calendly.com/gregcott/30min" target="_blank" rel="noopener" data-calendly-link>Pick a time</a>
+            <p>Opens Greg's calendar full screen. You'll get a confirmation and calendar invite right away.</p>
+          </div>
+          <!-- CoachPro Tools -->
+          <div>
+            <a href="https://coachpro.tools/en/coaches/greg-coticchia" target="_blank" rel="noopener"
+               style="display:inline-block;text-align:center;text-decoration:none;font-family:Arial,Helvetica,sans-serif">
+              <img src="https://coachpro.tools/assets/brand/badge-navy.png" srcset="https://coachpro.tools/assets/brand/badge-navy@2x.png 2x"
+                   alt="Find me on CoachPro Tools" width="220" height="76" style="display:block;border:0">
+              <span style="display:block;margin-top:8px;font-size:13px;color:#5A6380">Find me on CoachPro Tools</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="container">
         <div class="twin-callout" data-reveal>
           <div class="twin-pair">
             <figure>
@@ -147,7 +180,7 @@
       </div>
     </section>
 
-    <section class="section section-tint" id="plan" aria-labelledby="plan-title">
+    <section class="section" id="plan" aria-labelledby="plan-title">
       <div class="container">
         <p class="eyebrow" data-reveal>After the call</p>
         <h2 class="section-title" id="plan-title" data-reveal>From your north star to this week&rsquo;s priorities.</h2>
@@ -379,68 +412,6 @@
       </div>
     </section>
 
-    <section class="section" id="speaking" aria-labelledby="speaking-title">
-      <div class="container">
-        <p class="eyebrow" data-reveal>Keynote speaking</p>
-        <h2 class="speaking-title" id="speaking-title" data-reveal>Put Greg in front of your team.</h2>
-        <div class="speaking-grid">
-          <div class="speaking-topics">
-            <p class="speaking-label" data-reveal>Suggested topics</p>
-            <p class="speaking-intro" data-reveal>Pick one, or tell Greg what your audience needs and he will build the talk around it.</p>
-            <div class="topic-group" data-reveal>
-              <h3>Featured talks</h3>
-              <ul role="list">
-                <li>Watch That Basket: Andrew Carnegie’s lessons for CEOs who need to grow</li>
-                <li>Judgment is the new advantage: leading when AI makes information cheap</li>
-              </ul>
-            </div>
-            <div class="topic-group" data-reveal>
-              <h3>Leadership teams</h3>
-              <ul role="list">
-                <li>Unlocking scale: what changes when the CEO stops being the bottleneck</li>
-                <li>Putting AI to work: from good demos to real returns</li>
-                <li>Building the senior team you actually need</li>
-                <li>Strategy that survives contact with the quarter</li>
-                <li>Getting the company ready to sell</li>
-              </ul>
-            </div>
-            <div class="topic-group" data-reveal>
-              <h3>Conferences, podcasts and media</h3>
-              <ul role="list">
-                <li>Forty years of AI, from machine vision in the 1980s to agents today</li>
-                <li>Six times a CEO: what I would tell my first-time self</li>
-                <li>Start your startup right</li>
-                <li>Inventing the world's first product management degree</li>
-                <li>What buyers really pay for in an exit</li>
-              </ul>
-            </div>
-          </div>
-          <figure class="speaking-photo" data-reveal>
-            <img src="assets/images/greg-speaking-keynote.jpg" alt="Greg Coticchia speaking on stage" width="854" height="662" loading="lazy" decoding="async">
-            <figcaption>Greg Coticchia, keynote</figcaption>
-          </figure>
-        </div>
-
-        <form class="speaking-form" id="speaking-form" data-speaking-form action="https://api.web3forms.com/submit" method="POST" novalidate data-reveal>
-          <h3>Request a date</h3>
-          <input type="hidden" name="access_key" value="dee89f31-8c07-4a66-bd10-9ae9fd191946">
-          <input type="hidden" name="subject" value="Speaking request from gregcoticchia website">
-          <input type="hidden" name="from_name" value="Greg Coticchia website">
-          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="speaking-fields">
-            <div class="speaking-field"><label for="sp-name">Your name</label><input id="sp-name" name="name" type="text" autocomplete="name" required></div>
-            <div class="speaking-field"><label for="sp-org">Company, event or show</label><input id="sp-org" name="company_event_or_show" type="text" autocomplete="organization"></div>
-            <div class="speaking-field"><label for="sp-email">Email</label><input id="sp-email" name="email" type="email" autocomplete="email" required></div>
-            <div class="speaking-field"><label for="sp-audience">Audience</label><input id="sp-audience" name="audience" type="text"></div>
-            <div class="speaking-field"><label for="sp-topic">Topic</label><input id="sp-topic" name="topic" type="text"></div>
-            <div class="speaking-field"><label for="sp-date">Proposed date</label><input id="sp-date" name="proposed_date" type="text" placeholder="e.g. March 12, 2027"></div>
-          </div>
-          <button class="button button-primary speaking-submit" type="submit">Send request</button>
-          <p class="speaking-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
     <section class="band-accent" aria-labelledby="quotes-title">
       <div class="container band-accent-inner">
         <p class="eyebrow band-accent-eyebrow" id="quotes-title" data-reveal>In clients' words</p>
@@ -466,100 +437,20 @@
             <figcaption>Laura N., CEO and President, construction software company</figcaption>
           </figure>
         </div>
-        <p class="quotes-cta" data-reveal><a class="button button-primary" href="#contact">Book your free clarity call</a></p>
+        <p class="quotes-cta" data-reveal><a class="button button-primary" href="#contact" data-book>Book your free clarity call</a></p>
       </div>
     </section>
 
-
-    <section class="section section-tint" id="teaching">
-      <div class="container split">
-        <div>
-          <p class="eyebrow" data-reveal>Teaching</p>
-          <h2 class="section-title" data-reveal>Founder of the world's first product management degree.</h2>
-        </div>
-        <div class="prose" data-reveal>
-          <p>Greg designed and launched Carnegie Mellon University's Master of Science in Product Management (MSPM) and served as its founding executive director, the first formal degree dedicated entirely to product management. He taught in the program for several years.</p>
-          <p>At the University of Pittsburgh he was the founding director of The Blast Furnace, the student startup accelerator, and the university's first Executive in Residence for software and IT. He taught B2B marketing and entrepreneurship there for more than 20 years, at both the undergraduate and graduate level. He also taught entrepreneurship in the leadership school at Duquesne University.</p>
-        </div>
-      </div>
+    <section class="section" id="more" aria-labelledby="more-title">
       <div class="container">
-        <ul class="credentials" role="list">
-          <li data-reveal style="--i:0"><span class="credential-label">Certifications</span><p>Four years of experience coaching CEOs; ICF-certified executive coach, trained through Duquesne University’s Professional Coaching program; certified CEO coach, CEO Coaching International; STS Exit Planning; certified in DISC and Predictive Index; certificate in Entrepreneurial Management (CMU); creator of the Steel Cycle method</p></li>
-          <li data-reveal style="--i:1"><span class="credential-label">Education</span><p>B.S. in Industrial Engineering and MBA, University of Pittsburgh</p></li>
-          <li data-reveal style="--i:2"><span class="credential-label">Board service</span><p>Independent director and board member, including NFR Security (Check Point), Four Rivers Software (Accruent), AXIOM, PDMA, and Sopheon (LON: SPE)</p></li>
-          <li data-reveal style="--i:3"><span class="credential-label">Book</span><p>Author of Start Your Startup Right, a startup playbook</p></li>
-          <li data-reveal style="--i:4"><span class="credential-label">Recognition</span><p>Distinguished Alumni Award, University of Pittsburgh Swanson School of Engineering; Distinguished Alumni Award, Joseph M. Katz Graduate School of Business; three-time finalist, Ernst &amp; Young Entrepreneur of the Year</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-tint" id="book" aria-labelledby="book-title">
-      <div class="container book">
-        <figure class="book-cover" data-reveal>
-          <img src="assets/images/book-cover.png" alt="Cover of Start Your Startup Right by Greg Coticchia" loading="lazy" decoding="async">
-        </figure>
-        <div class="book-text">
-          <p class="eyebrow" data-reveal>The book</p>
-          <h2 class="section-title" id="book-title" data-reveal>Start Your Startup Right</h2>
-          <p data-reveal>Business posts from a journeyman entrepreneur: practical lessons on building, funding, and leading a startup, written from more than 30 years in the seat.</p>
-          <blockquote class="book-quote" data-reveal><p>&ldquo;I read it in, like, a day&hellip; Yours was just no nonsense. It was easy to read and really, really valuable.&rdquo;</p><footer>Christine, technology sales leader, on Start Your Startup Right</footer></blockquote>
-          <a class="button button-secondary" href="https://www.amazon.com/dp/0692950648" target="_blank" rel="noopener" data-reveal>Read the book on Amazon</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="course" aria-labelledby="course-title">
-      <div class="container">
-        <p class="eyebrow" data-reveal>Free course</p>
-        <h2 class="section-title" id="course-title" data-reveal>Unlocking Scale as a CEO.</h2>
-        <p class="outcomes-lead" data-reveal>Not ready for coaching yet? Start with Greg&rsquo;s free online course on Udemy. In under two hours, it covers the personal, human, and financial essentials CEOs and founders need to move a business from growth to scale, starting with an honest look at your own leadership.</p>
-        <ul class="service-list" role="list">
-          <li class="service" data-reveal style="--i:0">
-            <span class="service-num">01</span>
-            <h3>The scaling mindset</h3>
-            <p>How a scaling business differs from a lifestyle or growth business, and how to tell whether you are ready.</p>
-          </li>
-          <li class="service" data-reveal style="--i:1">
-            <span class="service-num">02</span>
-            <h3>The right people in the right seats</h3>
-            <p>Make better hiring decisions as a CEO and build a culture that can carry the company to the next stage.</p>
-          </li>
-          <li class="service" data-reveal style="--i:2">
-            <span class="service-num">03</span>
-            <h3>The numbers and the money</h3>
-            <p>The KPIs and financial scorecards of scaling, plus the main funding options and their trade-offs.</p>
-          </li>
-        </ul>
-        <p class="course-cta" data-reveal><a class="button button-primary" href="https://www.udemy.com/course/unlocking-scale-as-a-ceo/" target="_blank" rel="noopener">Take the free course on Udemy</a><span class="course-meta">22 lectures &middot; about 1 hour 45 minutes &middot; <a href="#checklist">or grab the free Steel Cycle Scorecard</a></span></p>
-      </div>
-    </section>
-
-    <section class="section" id="insights" aria-labelledby="insights-title">
-      <div class="container">
-        <p class="eyebrow" data-reveal>Insights</p>
-        <h2 class="section-title" id="insights-title" data-reveal>What Greg is writing about.</h2>
-        <p class="outcomes-lead" data-reveal>Greg writes regularly for CEOs and leadership teams on <a href="https://www.linkedin.com/in/gregcoticchia/" target="_blank" rel="noopener">LinkedIn</a>. A few of the ideas readers ask him about most:</p>
-        <ul class="insight-list" role="list">
-          <li class="insight" data-reveal style="--i:0">
-            <span class="insight-tag">AI</span>
-            <h3>Why AI is failing in your company, and it's not the technology</h3>
-            <p>Most companies are paving the cow path: dropping AI on top of the way work already happens, then wondering why nobody uses it six months later. The organizations that get a return redesign the process first, measure outcomes instead of logins, and treat governance as a way to move faster, not a way to say no.</p>
-          </li>
-          <li class="insight" data-reveal style="--i:1">
-            <span class="insight-tag">Leadership</span>
-            <h3>You get the year you allocate time to</h3>
-            <p>Every leadership team starts the year with priorities, and most never look at them again. Put your calendar next to your plan and the gap shows up fast. Greg's simple exercise uses AI to sort where your time actually went, then asks whether it matches what you said mattered most.</p>
-          </li>
-          <li class="insight" data-reveal style="--i:2">
-            <span class="insight-tag">Execution</span>
-            <h3>"To listen" is not a meeting outcome</h3>
-            <p>Too many meetings exist to sync, align or listen. Those are activities, not results. Greg's four-question test helps leaders decide whether a meeting deserves to exist at all, and what it has to produce if it does.</p>
-          </li>
-          <li class="insight" data-reveal style="--i:3">
-            <span class="insight-tag">Coaching</span>
-            <h3>The worst coaching question I've ever heard</h3>
-            <p>There is a difference between a hard question and a loaded one. Hard questions help a leader see what they've been avoiding. Loaded questions steer them toward the coach's answer and quietly destroy trust. What to look for, and what to avoid, when you choose a coach.</p>
-          </li>
+        <p class="eyebrow">More from Greg</p>
+        <h2 class="section-title" id="more-title">Speaking, teaching, and writing.</h2>
+        <ul class="service-list more-list" role="list">
+          <li class="service" id="speaking"><h3><a href="/speaking/">Keynote speaking</a></h3><p>Put Greg in front of your team, conference, or podcast. See the talks and request a date.</p></li>
+          <li class="service" id="teaching"><h3><a href="/teaching/">Teaching and credentials</a></h3><p>Founder of the world's first product management degree, at Carnegie Mellon. Certifications, board service, and awards.</p></li>
+          <li class="service" id="book"><h3><a href="/teaching/#book">The book</a></h3><p>Start Your Startup Right: practical lessons on building, funding, and leading a startup.</p></li>
+          <li class="service" id="course"><h3><a href="/teaching/#course">Free course</a></h3><p>Unlocking Scale as a CEO, a free online course on Udemy in under two hours.</p></li>
+          <li class="service" id="insights"><h3><a href="/insights/">Insights</a></h3><p>What Greg is writing about: AI, leadership, execution, and coaching.</p></li>
         </ul>
       </div>
     </section>
@@ -617,36 +508,13 @@
             <p>No. A consultant hands you answers. Coaching is about getting the best out of you so you make the best decisions you can, for your company and your team. That is Greg's job as your coach.</p>
           </details>
         </div>
+        <p class="faq-cta"><a class="button button-primary" href="#contact" data-book>Book your free clarity call</a></p>
       </div>
     </section>
 
-    <section class="section" id="contact">
-      <div class="container split">
-        <div>
-          <p class="eyebrow" data-reveal>Book your clarity call</p>
-          <h2 class="section-title" data-reveal>What is the decision you are stuck on?</h2>
-          <p class="contact-note" data-reveal>Pick a time that works for you and bring the decision, stall, or team issue you want to talk through. The call is free, 30 minutes, and comes with no pitch. You can also reach Greg directly at <a href="mailto:gregcott@gmail.com">gregcott@gmail.com</a>, or talk to <a href="https://www.delphi.ai/greg-coticchia" target="_blank" rel="noopener">Greg's AI digital twin</a> any time, day or night.</p>
-        </div>
-        <div class="form" data-reveal>
-          <p>Pick a time below. You'll get a confirmation and calendar invite right away.</p>
-          <div class="calendly-inline-widget" data-url="https://calendly.com/gregcott/30min?hide_gdpr_banner=1&amp;primary_color=b5573a" style="min-width:300px;height:700px;"></div>
-          <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-          <p class="calendly-fallback">Calendar not loading? <a href="https://calendly.com/gregcott/30min" target="_blank" rel="noopener">Open Greg's calendar in a new tab</a>.</p>
-          <!-- CoachPro Tools -->
-          <div>
-            <a href="https://coachpro.tools/en/coaches/greg-coticchia" target="_blank" rel="noopener"
-               style="display:inline-block;text-align:center;text-decoration:none;font-family:Arial,Helvetica,sans-serif">
-              <img src="https://coachpro.tools/assets/brand/badge-navy.png" srcset="https://coachpro.tools/assets/brand/badge-navy@2x.png 2x"
-                   alt="Find me on CoachPro Tools" width="220" height="76" style="display:block;border:0">
-              <span style="display:block;margin-top:8px;font-size:13px;color:#5A6380">Find me on CoachPro Tools</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <a class="mobile-cta button button-primary" href="#contact">Book a free clarity call</a>
+  <a class="mobile-cta button button-primary" href="#contact" data-book>Book a free clarity call</a>
 
   <footer class="site-footer">
     <div class="container footer-row">
@@ -657,11 +525,11 @@
         <a href="#method">Steel Cycle</a>
         <a href="#coaching">Coaching</a>
         <a href="#ai">AI</a>
-        <a href="#speaking">Speaking</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#book">Book</a>
-        <a href="#insights">Insights</a>
-        <a href="#course">Free Course</a>
+        <a href="/speaking/">Speaking</a>
+        <a href="/teaching/">Teaching</a>
+        <a href="/teaching/#book">Book</a>
+        <a href="/insights/">Insights</a>
+        <a href="/teaching/#course">Free Course</a>
         <a href="#checklist">Free Scorecard</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>

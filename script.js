@@ -26,18 +26,48 @@ if (header) {
   updateHeader();
 }
 
-const revealed = document.querySelectorAll("[data-reveal]");
-if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    });
-  }, { rootMargin: "0px 0px -10% 0px" });
-  revealed.forEach((element) => observer.observe(element));
-} else {
-  revealed.forEach((element) => element.classList.add("is-visible"));
+// Booking. Late in the month Calendly opens on a page with no times left, so open on next month instead.
+const calendlyUrl = (base) => {
+  const url = new URL(base);
+  const now = new Date();
+  const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  if (lastDay - now.getDate() < 5) {
+    const next = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    url.searchParams.set("month", `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, "0")}`);
+  }
+  return url.toString();
+};
+const CALENDLY_PAGE = "https://calendly.com/gregcott/30min";
+const smallScreen = window.matchMedia("(max-width: 51.99rem)");
+
+document.querySelectorAll("[data-calendly-link]").forEach((link) => { link.href = calendlyUrl(link.href); });
+
+// On phones every "Book" button opens the calendar full screen instead of scrolling the page.
+document.querySelectorAll("[data-book]").forEach((link) => {
+  const section = link.getAttribute("href");
+  const update = () => {
+    link.href = smallScreen.matches ? calendlyUrl(CALENDLY_PAGE) : section;
+    if (smallScreen.matches) { link.target = "_blank"; link.rel = "noopener"; } else { link.removeAttribute("target"); link.removeAttribute("rel"); }
+  };
+  smallScreen.addEventListener("change", update);
+  update();
+});
+
+// The embedded calendar only loads on larger screens.
+const calendar = document.querySelector("[data-calendly]");
+if (calendar) {
+  let loaded = false;
+  const loadCalendar = () => {
+    if (loaded || smallScreen.matches) return;
+    loaded = true;
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    script.onload = () => window.Calendly.initInlineWidget({ url: calendlyUrl(calendar.dataset.calendly), parentElement: calendar, resize: true });
+    document.head.append(script);
+  };
+  smallScreen.addEventListener("change", loadCalendar);
+  loadCalendar();
 }
 
 const form = document.querySelector("[data-form]");
@@ -111,7 +141,7 @@ const checklistForm = document.querySelector("[data-checklist-form]");
 if (checklistForm) {
   const status = checklistForm.querySelector(".checklist-status");
   const submit = checklistForm.querySelector("button[type=submit]");
-  const pdf = "assets/steel-cycle-scorecard.pdf";
+  const pdf = "/assets/steel-cycle-scorecard.pdf";
   checklistForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     let firstInvalid = null;

@@ -1,11 +1,11 @@
-/* Direction: warm editorial, light paper. Type: Cormorant Garamond display, Manrope text. Palette: ivory paper, deep green ink, terracotta accent. Signature: a numbered "Clarity Call" offer panel with hairline rules. Motion: gentle 900ms fades. */
+/* Direction: warm editorial, light paper. Type: Cormorant Garamond display, Manrope text. Palette: ivory paper, deep green ink, terracotta accent. Signature: a numbered "Clarity Call" offer panel with hairline rules. Motion: a short fade on the hero only; sections never hide while scrolling. */
 
 :root {
   --color-bg: oklch(0.975 0.012 90);
   --color-bg-sunken: oklch(0.945 0.018 88);
   --color-bg-surface: oklch(0.99 0.006 90);
   --color-text-primary: oklch(0.27 0.04 160);
-  --color-text-secondary: oklch(0.46 0.03 160);
+  --color-text-secondary: oklch(0.34 0.02 160);
   --color-text-on-accent: oklch(0.99 0.006 90);
   --color-border: oklch(0.86 0.02 88);
   --color-border-strong: oklch(0.62 0.03 150);
@@ -238,7 +238,7 @@ body:has(.site-nav[data-open="true"]) { overflow: hidden; }
     repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px 96px),
     repeating-linear-gradient(0deg, var(--color-border) 0 1px, transparent 1px 96px),
     radial-gradient(70% 90% at 85% 15%, color-mix(in oklab, var(--color-accent-solid) 14%, var(--color-bg)) 0%, var(--color-bg) 70%);
-  animation: hero-zoom 900ms var(--ease-out) both;
+  animation: hero-zoom 400ms var(--ease-out) both;
 }
 @keyframes hero-zoom { from { scale: 1.04; opacity: 0; } to { scale: 1; opacity: 1; } }
 
@@ -252,7 +252,7 @@ body:has(.site-nav[data-open="true"]) { overflow: hidden; }
   letter-spacing: -0.02em;
 }
 .hero-title .line { display: block; overflow: clip; padding-block-end: 0.06em; }
-.hero-title .line > span { display: block; animation: line-rise 900ms var(--ease-out) both; animation-delay: calc(var(--i) * 110ms); }
+.hero-title .line > span { display: block; animation: line-rise 450ms var(--ease-out) both; animation-delay: calc(var(--i) * 60ms); }
 @keyframes line-rise { from { translate: 0 110%; } }
 
 .hero-lead {
@@ -269,20 +269,12 @@ body:has(.site-nav[data-open="true"]) { overflow: hidden; }
 .affiliation-logo { display: block; width: 44px; height: 44px; margin-top: 10px; border-radius: 9px; }
 .credentials p a { color: inherit; text-decoration-color: var(--color-border-strong); text-underline-offset: 3px; }
 
-[data-hero-item] { animation: fade-up 900ms var(--ease-out) both; animation-delay: calc(400ms + var(--i, 0) * 120ms); }
+[data-hero-item] { animation: fade-up 400ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 50ms); }
 @keyframes fade-up { from { opacity: 0; translate: 0 12px; } }
 
-/* Reveal */
-html.js [data-reveal] {
-  opacity: 0;
-  translate: 0 24px;
-  transition: opacity 900ms var(--ease-out), translate 900ms var(--ease-out);
-  transition-delay: calc(min(var(--i, 0), 8) * 90ms);
-}
-html.js [data-reveal].is-visible { opacity: 1; translate: 0 0; }
-
 /* Sections */
-.section { padding-block: clamp(72px, 11vw, 136px); }
+.section { padding-block: clamp(56px, 7.5vw, 96px); }
+[id] { scroll-margin-top: var(--header-height); }
 .section-tint { background: var(--color-bg-sunken); }
 .split {
   display: grid;
@@ -546,7 +538,6 @@ html.js [data-reveal].is-visible { opacity: 1; translate: 0 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 200ms !important; }
   .band-photo-media { animation: none; }
-  html.js [data-reveal] { translate: none; }
 }
 /* Client quotes */
 .band-accent-eyebrow { color: color-mix(in oklab, var(--color-bg) 70%, transparent); margin-block-end: 32px; }
@@ -680,7 +671,15 @@ html.js [data-reveal].is-visible { opacity: 1; translate: 0 0; }
 .speaking-status { margin-block-start: 16px; min-height: 1.5em; color: var(--color-accent-text); }
 
 /* Calendly and footer nav */
-.calendly-inline-widget { border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-surface); }
+.booking-calendar { min-width: 300px; min-height: 640px; border-radius: var(--radius-md); overflow: hidden; background: var(--color-bg-surface); }
+.booking-embed { display: grid; gap: 24px; }
+.booking-tap { display: none; }
+.booking-tap .button { width: 100%; min-height: 60px; font-size: 1.1875rem; }
+.booking-tap p { margin-block-start: 12px; font-size: var(--text-small); color: var(--color-text-secondary); }
+@media (max-width: 51.99rem) {
+  .booking-embed { display: none; }
+  .booking-tap { display: block; }
+}
 .calendly-fallback { font-size: var(--text-small); color: var(--color-text-secondary); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 0 20px; font-size: var(--text-small); }
 .footer-nav a { padding-block: 11px; color: var(--color-text-secondary); text-decoration: none; }
@@ -735,3 +734,39 @@ html.js [data-reveal].is-visible { opacity: 1; translate: 0 0; }
 .ai-year { font-size: var(--text-eyebrow); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: oklch(0.78 0.1 50); }
 .ai-timeline h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.45rem; line-height: 1.15; color: var(--color-bg); }
 .ai-timeline p { font-size: 0.95rem; color: color-mix(in oklab, var(--color-bg) 78%, transparent); }
+
+/* Hero proof */
+.hero { min-height: 0; padding-block: clamp(28px, 5vh, 72px) clamp(36px, 6vh, 72px); }
+.hero-content .eyebrow { margin-block-end: 16px; }
+.hero-lead { max-width: 58ch; margin-block: 20px 22px; font-size: 1.0625rem; line-height: 1.5; }
+.hero-actions { align-items: center; gap: 14px 24px; }
+.hero-textlink { font-weight: 600; padding-block: 10px; }
+.hero-proof { margin-block-start: 22px; padding-block-start: 18px; border-top: 1px solid var(--color-border); display: grid; gap: 16px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.hero-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.hero-stats dt { font-size: 0.8125rem; line-height: 1.35; color: var(--color-text-secondary); }
+.hero-stats dd { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; font-weight: 600; color: var(--color-accent-text); }
+.hero-numbers { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hero-numbers .affiliation-badge { flex: none; margin: 0; padding: 0; border: 0; }
+.hero-numbers .affiliation-logo { margin: 0; }
+.hero-quote { margin: 0; }
+.hero-quote blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-size: 1.25rem; line-height: 1.25; }
+.hero-quote figcaption { margin-block-start: 2px; font-size: 0.8125rem; color: var(--color-text-secondary); }
+@media (min-width: 52rem) {
+  .hero-grid .hero-title { font-size: clamp(2.75rem, 0.75rem + 3.9vw, 5.5rem); }
+}
+@media (max-width: 51.99rem) {
+  .hero-title { font-size: clamp(2.5rem, 1.2rem + 5.6vw, 4rem); }
+}
+
+/* Links to the speaking, teaching and insights pages */
+.more-list { margin-block-start: 40px; }
+.more-list .service { padding-block: 22px; }
+@media (min-width: 52rem) {
+  .more-list .service { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .more-list .service h3 { grid-column: 1; }
+  .more-list .service p { grid-column: 2; max-width: 60ch; }
+}
+.faq-cta { margin-block-start: 40px; }
+.site-nav a[aria-current="page"] { color: var(--color-accent-text); }
+h1.section-title { font-size: var(--text-h2); }
